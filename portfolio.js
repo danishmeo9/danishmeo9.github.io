@@ -1,0 +1,6 @@
+const grid=document.getElementById('grid'),dlg=document.getElementById('dlg');
+grid.innerHTML=S.projects.map((p,i)=>`<a class="card rv" data-cat="${p.cat}" data-i="${i}" tabindex="0" role="button">${th(p)}<div class="t"><h3>${p.title}</h3><p>${p.desc.split('. ')[0].replace(/\.$/,'')}.</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div></div></a>`).join('');
+const open=c=>{const p=S.projects[c.dataset.i];dlg.innerHTML=`<button class="x" onclick="dlg.close()">Close</button>${th(p)}<div class="t"><h3>${p.title}</h3><p style="color:var(--muted)">${p.desc}</p><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>${p.link?`<a class="btn p" href="${p.link}" target="_blank" rel="noopener">View project</a>`:''}</div>`;dlg.showModal()};
+grid.querySelectorAll('.card').forEach(c=>{c.onclick=()=>open(c);c.onkeydown=e=>{if(e.key==='Enter')open(c)}});
+dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');grid.querySelectorAll('.card').forEach(c=>c.classList.toggle('hide',b.dataset.f!=='all'&&c.dataset.cat!==b.dataset.f))});
