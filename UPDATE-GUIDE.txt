@@ -1,0 +1,12 @@
+HOW TO UPDATE YOUR GITHUB SITE
+1. Open your repo (danishmeo9.github.io) on github.com.
+2. Click Add file > Upload files. Drag in EVERYTHING from this folder, including the images folder.
+3. Choose "Replace" for files that already exist. Click Commit changes.
+4. Wait 1-2 minutes, then open danishmeo9.github.io and press Ctrl+F5.
+
+ADD YOUR NOTEBOOK LINKS
+Open content.js on GitHub, click the pencil icon, and fill the empty "link" for each project
+with its GitHub or Kaggle notebook URL. A "View project" button then appears on that project.
+
+If you edited the site in admin.html before, those old browser-saved edits are ignored once
+(version 2 content takes over). Use the admin page's Download content.js for future edits.
